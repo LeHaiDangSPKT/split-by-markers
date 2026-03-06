@@ -1,0 +1,9 @@
+winget install --id Gyan.FFmpeg.Essentials --accept-package-agreements --accept-source-agreements --silent
+
+cd "C:\Users\HAI DANG\OneDrive\Desktop\split-vid"
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+>> .\.venv\Scripts\python.exe .\split_by_markers.py .\input.mp4 --out .\outputs --language en --model small
